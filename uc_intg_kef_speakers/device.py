@@ -39,6 +39,7 @@ class KEFDevice(PollingDevice):
         self._client: KEFClient | None = None
         self._state: str = STATE_UNAVAILABLE
         self._poll_count: int = 0
+        self._connect_lock = asyncio.Lock()
 
         # Source / power.
         self.source: str = ""
@@ -120,6 +121,10 @@ class KEFDevice(PollingDevice):
             self._client = KEFClient(self._device_config.host, self._device_config.port)
         return self._client
 
+    async def connect(self) -> bool:
+        async with self._connect_lock:
+            return await super().connect()
+
     async def establish_connection(self) -> KEFClient:
         client = self._get_client()
         try:
@@ -185,11 +190,12 @@ class KEFDevice(PollingDevice):
             _LOG.debug("[%s] DSP query failed: %s", self.log_id, err)
 
     async def disconnect(self) -> None:
-        if self._client is not None:
-            await self._client.close()
-            self._client = None
-        self._state = STATE_UNAVAILABLE
-        await super().disconnect()
+        async with self._connect_lock:
+            if self._client is not None:
+                await self._client.close()
+                self._client = None
+            self._state = STATE_UNAVAILABLE
+            await super().disconnect()
 
     # -- power ---------------------------------------------------------
     async def _wait_for_power(self, on: bool, attempts: int = 20) -> None:

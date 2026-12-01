@@ -5,6 +5,7 @@ from ucapi_framework import BaseIntegrationDriver
 from uc_intg_kef_speakers.config import KEFConfig
 from uc_intg_kef_speakers.device import KEFDevice
 from uc_intg_kef_speakers.media_player import create_media_player
+from uc_intg_kef_speakers.number import create_numbers
 from uc_intg_kef_speakers.remote import create_remote
 from uc_intg_kef_speakers.select import create_selects
 from uc_intg_kef_speakers.sensor import create_sensors
@@ -27,6 +28,7 @@ class KEFDriver(BaseIntegrationDriver[KEFDevice, KEFConfig]):
                 create_remote,
                 create_switches,
                 create_selects,
+                create_numbers,
                 create_sensors,
             ],
             driver_id="kef_speakers",

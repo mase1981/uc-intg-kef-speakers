@@ -118,6 +118,7 @@ For each speaker the integration creates:
 | **Remote** (`<name> Remote`) | Full command set for Activities, with button mapping and button pages. |
 | **Switches** | Desk Mode, Wall Mode, Phase Correction, High-Pass Mode. |
 | **Selects** | Bass Extension, Sub Polarity, Auto Standby, Speaker Orientation, Desk/Wall/Treble dB, High-Pass Hz, Sub Out Low-Pass Hz, Sub Gain dB. |
+| **Numbers** | Desk/Wall/Treble dB, High-Pass Hz, Sub Out Low-Pass Hz, Sub Gain dB as sliders (requires Remote firmware 2.14.0 or newer). |
 | **Sensors** | Model, Power, Source, Volume. |
 
 ### Remote simple commands
